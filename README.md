@@ -16,7 +16,7 @@ Same screens and same business logic as the original `pg_manager` (.NET) app.
 
 | Path | What it is |
 |---|---|
-| `supabase/migrations/20261128000000_init.sql` | Full database: tables, RLS, rent calculation, triggers, RPCs |
+| `supabase/migrations/` | Database: `..._init.sql` (tables, RLS, rent calculation, triggers, RPCs), `..._explicit_grants.sql` (API role privileges) |
 | `PgManagerMobile/` | Expo app |
 | `PgManagerMobile/.env` | Your Supabase + Google keys (git-ignored). Template: `.env.example` |
 | `PgManagerMobile/src/lib/supabase.js` | Supabase client |
@@ -28,7 +28,7 @@ Same screens and same business logic as the original `pg_manager` (.NET) app.
 ### 1. Create the Supabase project
 1. Create a project at https://supabase.com/dashboard.
 2. Run the schema with **one** of these:
-   - **SQL Editor:** paste the contents of `supabase/migrations/20261128000000_init.sql` and run it.
+   - **SQL Editor:** run each file in `supabase/migrations/` **in filename order** (`..._init.sql` first, then `..._explicit_grants.sql`).
    - **Supabase CLI:** `supabase link --project-ref <ref>` then `supabase db push`.
 
 ### 2. Fill in `PgManagerMobile/.env`
