@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+*.apk
+*.aab
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Secrets / signing credentials (never commit)
+.env.*
+!.env.example
+credentials.json
+*.jks
+*.keystore
+!debug.keystore
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+supabase/.env
